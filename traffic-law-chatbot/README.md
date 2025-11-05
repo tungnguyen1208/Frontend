@@ -1,75 +1,54 @@
-# Traffic Law Chatbot
+# AI Traffic Law Copilot
 
-This project is a React application built with Vite and styled using Tailwind CSS. It serves as a user interface for an AI chatbot that provides information about traffic laws.
+> Giao diện chatbot AI tư vấn luật giao thông Việt Nam. Dự án được xây dựng với React, Vite và Tailwind CSS.
 
-## Project Structure
+## 🔧 Công nghệ
 
-```
-traffic-law-chatbot
-├── index.html          # Main HTML file for the application
-├── package.json        # NPM configuration file
-├── tsconfig.json       # TypeScript configuration file
-├── vite.config.ts      # Vite configuration file
-├── postcss.config.cjs  # PostCSS configuration for Tailwind CSS
-├── tailwind.config.cjs  # Tailwind CSS configuration
-├── .gitignore          # Git ignore file
-├── README.md           # Project documentation
-└── src
-    ├── main.tsx       # Entry point for the React application
-    ├── App.tsx        # Main App component
-    ├── pages
-    │   └── Home.tsx   # Landing page component
-    ├── components
-    │   ├── ChatWindow.tsx  # Chat interface component
-    │   ├── Message.tsx      # Individual message component
-    │   └── MessageInput.tsx  # User input component
-    ├── hooks
-    │   └── useChat.ts       # Custom hook for chat management
-    ├── services
-    │   └── api.ts           # API service for chatbot interactions
-    ├── styles
-    │   └── index.css        # Global styles and Tailwind CSS import
-    └── types
-        └── index.ts         # TypeScript types and interfaces
+- React 18 + TypeScript
+- Vite 4 cho môi trường phát triển nhanh
+- Tailwind CSS 3 với theme tùy biến cho giao diện dạng kính mờ
+- Kiến trúc component hóa: Header, prompt gợi ý, timeline hội thoại, composer nhập liệu, knowledge panel
+
+## 🚀 Bắt đầu
+
+```bash
+npm install
+npm run dev
+# Truy cập http://localhost:5173
 ```
 
-## Getting Started
+## 📁 Cấu trúc chính
 
-To get started with the project, follow these steps:
+```
+src/
+├── App.tsx                # Bố cục chính của chatbot
+├── main.tsx               # Điểm vào ứng dụng
+├── components/            # Các khối UI tách nhỏ
+│   ├── Header.tsx
+│   ├── PromptSuggestions.tsx
+│   ├── ChatTimeline.tsx
+│   ├── ChatMessage.tsx
+│   ├── ChatComposer.tsx
+│   └── KnowledgePanel.tsx
+├── hooks/useChat.ts       # Logic mô phỏng hội thoại và trả lời
+├── services/api.ts        # Stub tích hợp API backend trong tương lai
+├── styles/index.css       # Nền gradient và hiệu ứng toàn cục
+└── types/index.ts         # Định nghĩa type cho tin nhắn, trích dẫn, gợi ý
+```
 
-1. **Clone the repository:**
+## ✨ Tính năng giao diện
 
-   ```bash
-   git clone <repository-url>
-   cd traffic-law-chatbot
-   ```
+- Gợi ý câu hỏi và kịch bản xử lý tình huống chỉ bằng một lần nhấp.
+- Khung chat dạng thẻ kính mờ, có timestamp và danh sách trích dẫn văn bản pháp luật.
+- Knowledge panel hiển thị nguồn tham chiếu, checklist giấy tờ, trạng thái tích hợp.
+- Ngăn soạn thảo có bộ đếm ký tự, nút xóa nhanh và layout responsive.
 
-2. **Install dependencies:**
+## 🔌 Tích hợp backend
 
-   ```bash
-   npm install
-   ```
+- File `src/services/api.ts` chứa hàm `requestChatCompletion` để gọi REST API.
+- Hook `useChat` hiện mô phỏng phản hồi mẫu; thay thế logic trong `buildAssistantReply` để kết nối backend thật.
 
-3. **Run the development server:**
+## 📝 Ghi chú
 
-   ```bash
-   npm run dev
-   ```
-
-4. **Open your browser:**
-
-   Navigate to `http://localhost:3000` to view the application.
-
-## Features
-
-- Interactive chatbot interface for querying traffic laws.
-- Responsive design using Tailwind CSS.
-- TypeScript for type safety and better development experience.
-
-## Contributing
-
-Contributions are welcome! Please open an issue or submit a pull request for any improvements or bug fixes.
-
-## License
-
-This project is licensed under the MIT License. See the LICENSE file for details.
+- Nội dung trả lời chỉ mang tính minh họa, cần đối chiếu văn bản pháp luật hiện hành khi sử dụng thực tế.
+- Khi triển khai sản phẩm, hãy bổ sung cơ chế xác thực và ghi log cho các phiên tư vấn.

@@ -1,13 +1,22 @@
-export interface ChatReference {
+export type MessageRole = 'user' | 'assistant';
+
+export interface ChatCitation {
     id: string;
-    title: string;
-    url?: string;
+    label: string;
+    href?: string;
 }
 
 export interface ChatMessage {
     id: string;
-    role: 'user' | 'assistant';
+    role: MessageRole;
     content: string;
     createdAt: string;
-    references?: ChatReference[];
+    citations?: ChatCitation[];
+}
+
+export interface ChatSuggestion {
+    id: string;
+    title: string;
+    description?: string;
+    prompt: string;
 }
