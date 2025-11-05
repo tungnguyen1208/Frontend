@@ -1,7 +1,7 @@
 {
   "name": "traffic-law-chatbot",
   "version": "1.0.0",
-  "description": "A chatbot interface for traffic laws using React, Vite, and Tailwind CSS.",
+  "description": "Giao diện chatbot AI tư vấn luật giao thông với React, Vite và Tailwind CSS.",
   "main": "index.html",
   "scripts": {
     "dev": "vite",
